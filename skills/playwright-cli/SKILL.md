@@ -5,9 +5,9 @@ description: Automate browser interactions, test web pages and work with Playwri
 
 # Browser Automation with playwright-cli
 
-**Rule of this copy:** use only a fresh in-memory browser started with `playwright-cli open`. Never attach to the
-user's own browser, profile or extension, never use a persistent profile, and never save cookies or storage state
-to files. Nothing is uploaded or posted anywhere.
+**Rule of this copy:** use only browsers that `playwright-cli open` or a Playwright test starts: fresh and in memory.
+Never attach to the user's own browser, profile or extension, never use a persistent profile, and never save
+cookies or storage state to files. Nothing is uploaded or posted anywhere.
 
 ## Quick start
 
