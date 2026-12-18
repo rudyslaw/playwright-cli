@@ -5,6 +5,10 @@ description: Automate browser interactions, test web pages and work with Playwri
 
 # Browser Automation with playwright-cli
 
+**Rule of this copy:** use only a fresh in-memory browser started with `playwright-cli open`. Never attach to the
+user's own browser, profile or extension, never use a persistent profile, and never save cookies or storage state
+to files. Nothing is uploaded or posted anywhere.
+
 ## Quick start
 
 ```bash
@@ -123,14 +127,9 @@ playwright-cli tab-select 0
 ### Storage
 
 ```bash
-playwright-cli state-save
-playwright-cli state-save auth.json
-playwright-cli state-load auth.json
-
 # Cookies
 playwright-cli cookie-list
 playwright-cli cookie-list --domain=example.com
-playwright-cli cookie-get session_id
 playwright-cli cookie-set session_id abc123
 playwright-cli cookie-set session_id abc123 --domain=example.com --httpOnly --secure
 playwright-cli cookie-delete session_id
@@ -263,7 +262,6 @@ playwright-cli --raw snapshot > before.yml
 playwright-cli click e5
 playwright-cli --raw snapshot > after.yml
 diff before.yml after.yml
-TOKEN=$(playwright-cli --raw cookie-get session_id)
 playwright-cli --raw localstorage-get theme
 ```
 
@@ -286,40 +284,11 @@ playwright-cli open --browser=msedge
 playwright-cli open --mobile
 playwright-cli open --device="iPhone 15"
 
-# Use persistent profile (by default profile is in-memory)
-playwright-cli open --persistent
-# Use persistent profile with custom directory
-playwright-cli open --profile=/path/to/profile
-
-# Connect to the default browser profile of the user via Playwright Extension.
-# Use --extension=msedge for Microsoft Edge.
-# The session name is the title of the tab group; pick a color to tell sessions apart.
-playwright-cli attach --extension=chrome --session=finance --session-color=blue
-playwright-cli -s=finance goto https://example.com
-# Detach and close the tabs of the session, when the user does not need them
-playwright-cli -s=finance detach --close-tabs
-
-# To connect to a different browser profile, list the browsers and the browser profiles
-# available to attach. Each entry gives the command to attach to it.
-playwright-cli list --all
-playwright-cli attach --cdp="extension://chrome/Profile 1"
-
-# Connect to a running Chrome or Edge with remote debugging enabled
-playwright-cli attach --cdp=remote-debugging://chrome
-playwright-cli attach --cdp=remote-debugging://msedge
-
-# Connect to a running browser via CDP endpoint
-playwright-cli attach --cdp=http://localhost:9222
-
 # Start with config file
 playwright-cli open --config=my-config.json
 
 # Close the browser
 playwright-cli close
-# Detach from an attached browser (leaves the external browser running)
-playwright-cli -s=msedge detach
-# Delete user data for the default session
-playwright-cli delete-data
 ```
 
 ## URLs with `&` on Windows
@@ -419,13 +388,10 @@ playwright-cli click "getByTestId('submit-button')"
 ## Browser Sessions
 
 ```bash
-# create new browser session named "mysession" with persistent profile
-playwright-cli -s=mysession open example.com --persistent
-# same with manually specified profile directory (use when requested explicitly)
-playwright-cli -s=mysession open example.com --profile=/path/to/profile
+# create a new browser session named "mysession" (in-memory)
+playwright-cli -s=mysession open example.com
 playwright-cli -s=mysession click e6
 playwright-cli -s=mysession close  # stop a named browser
-playwright-cli -s=mysession delete-data  # delete user data for persistent session
 
 playwright-cli list
 # Close all browsers
@@ -503,26 +469,12 @@ playwright-cli open https://example.com
 playwright-cli show --annotate
 ```
 
-## Attaching screenshots and videos to pull requests
-
-`gh` 2.99+ uploads local images and videos with the repeatable `--attach` flag on `gh pr create`, `gh pr comment` and `gh issue comment`. Attach a screenshot or a short video when it saves the reviewer a checkout: a UI fix, a before/after pair, a new user-facing flow, or the failure state in a bug report.
-
-```bash
-playwright-cli screenshot --filename=settings-after.png
-gh pr comment 123 --body "Settings page after the fix." --attach ./settings-after.png
-```
-
-See [references/pr-attachments.md](references/pr-attachments.md) for alt text, inline references, size limits and attaching test artifacts from CI.
-
 ## Specific tasks
 
 * **Running and Debugging Playwright tests** [references/playwright-tests.md](references/playwright-tests.md)
 * **Request mocking** [references/request-mocking.md](references/request-mocking.md)
 * **Running Playwright code** [references/running-code.md](references/running-code.md)
-* **Browser session management, attaching to the browser of the user** [references/session-management.md](references/session-management.md)
-* **Storage state (cookies, localStorage)** [references/storage-state.md](references/storage-state.md)
 * **Test generation (plan / generate / heal)** [references/test-generation.md](references/test-generation.md)
 * **Tracing** [references/tracing.md](references/tracing.md)
 * **Video recording** [references/video-recording.md](references/video-recording.md)
-* **Attaching screenshots and videos to pull requests** [references/pr-attachments.md](references/pr-attachments.md)
 * **Inspecting element attributes** [references/element-attributes.md](references/element-attributes.md)
